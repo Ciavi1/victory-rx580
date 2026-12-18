@@ -101,6 +101,16 @@ Do not see it? Click once into the game window and make sure no other mod menu i
 | **Upscaler: FSR Quality (0.67x)** | AMD FSR. Always runs at 1920x1080 (the only size the game's FSR accepts). Much slower on an RX 580. |
 | **Memory watchdog** | On by default: closes the game before your RAM runs out, so Windows does not freeze. You can turn it off (a warning asks first), but then the whole PC can freeze and need a hard reset. Only for 32 GB+ RAM with nothing important open. Prepare always keeps it on. |
 
+### RX 570 / RX 400–500 notes
+
+Polaris cards such as the RX 570 do not expose hardware DirectX mesh shaders. Old Wolf emulates them; eligible shaders already use the default mesh-as-vertex-shader path, which avoids an extra compute pass. Do not set `VICTORY_MESH_VS=0` to improve performance. The [v0.3.5 release](https://github.com/bymsec/victory-rx580/releases/tag/v0.3.5) reports about 20% more FPS on RX 400/500 cards from this path.
+
+Leave experimental `@mesh_packed` and `@mesh_multi_ei` off. The RX 580 measurements in [FPS_WAVE_LOG.md](FPS_WAVE_LOG.md) show a large GPU regression with mesh packing; these switches are not a safe performance preset for Polaris.
+
+For a fixed 1080p output, select **1920x1080** in the launcher. Output resolution and internal render scale are separate: reducing the latter can improve FPS, but trades away detail, so it is not a no-quality-loss recommendation. Frame generation also does not raise the game's native render or input-response rate; at a 10 FPS base rate, generated frames can still feel delayed.
+
+The 16 GB RAM configuration is below the project's stated 32 GB requirement. Keep the memory watchdog on, close other memory-heavy apps, and ensure the page file is system-managed on an SSD (or at least 24 GB). This is primarily to avoid paging, freezes, and incomplete texture streaming; it cannot guarantee higher GPU-limited native FPS.
+
 ---
 
 ## 5. Problems and fixes
